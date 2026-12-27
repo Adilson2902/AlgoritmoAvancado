@@ -1,63 +1,21 @@
-#include <cstdio>
+#include "../algoritmos.h"
+#include <iostream>
+#include <sstream>
 
-void  intercalar(int *array,int inicio, int meio,int fim){
-    int i, j,k, array_ordenador[8];
-
-    i = inicio;
-    k = inicio;
-    j = meio+1;
-
-    while (i<= meio && j <= fim){
-        if(array[i] < array[j]){
-             array_ordenador[k] = array[i];
-             k++;
-             i++;
-        }else{
-            array_ordenador[k] = array[j];
-
-            k++;
-            j++;
+// Sem argumentos, usa o vetor original. Exemplo alternativo: ./ordenar 5 3 5 -2
+int main(int argc, char** argv) {
+    exercicios::Vetor v;
+    if (argc == 1) v = {7, 8, 3, 4, 6, 2, 1, 5};
+    for (int i = 1; i < argc; ++i) {
+        std::istringstream entrada(argv[i]);
+        int numero;
+        if (!(entrada >> numero) || !entrada.eof()) {
+            std::cerr << "Informe apenas números inteiros.\n";
+            return 1;
         }
+        v.push_back(numero);
     }
-
-    while (i<=meio){
-        array_ordenador[k] = array[i];
-        k++;
-        i++;
-    }
-
-    for (int z = inicio; z < k; z++) {
-        array[z] = array_ordenador[z];
-    }
-
-}
-
-void merge_sort(int *array,int inicio,int fim){
-    if(inicio < fim){
-
-
-        int meio = (inicio + fim)/2;
-
-        merge_sort(array,inicio,meio);
-
-        merge_sort(array,meio+1,fim);
-
-        intercalar(array,inicio,meio,fim);
-    }
-
-
-
-
-
-}
-
-int main() {
-   int array[] = {7,8,3,4,6,2,1,5};
-
-    merge_sort(array,0,7);
-
-    for (int i = 0; i <8 ; i++) {
-        printf("%i \t",array[i]);
-    }
-
+    exercicios::merge_sort(v);
+    for (int numero : v) std::cout << numero << ' ';
+    std::cout << '\n';
 }
