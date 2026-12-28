@@ -4,6 +4,12 @@
 
 O exemplo de merge sort divide o vetor em duas metades, ordena cada parte e intercala os resultados. A pasta de atividades reúne dois outros exercícios independentes.
 
+## Contar inversões
+
+Execute `./ordenar --inversoes 3 1 1`. A saída mostra a sequência ordenada e duas inversões. Os dois valores 1 são iguais e não contam entre si. A função `ordenar_contando` devolve o número de pares fora de ordem durante a própria intercalação em O(n log n), usando O(n) de espaço auxiliar.
+
+Para validar, use `g++ -std=c++14 teste.cpp -o teste && ./teste`. A suíte confere a contagem por força bruta em vetores pequenos e inclui um caso que excede 32 bits.
+
 ## Por onde começar
 
 - [mergsort/main.cpp](./mergsort/main.cpp)
@@ -19,7 +25,7 @@ g++ -std=c++14 mergsort/main.cpp -o ordenar
 
 ## Como conferir
 
-A entrada do exemplo é `7 8 3 4 6 2 1 5`. Confira a sequência crescente na saída. O vetor auxiliar tem tamanho fixo de oito posições e precisa acompanhar qualquer aumento da entrada.
+A entrada do exemplo é `7 8 3 4 6 2 1 5`. Confira a sequência crescente na saída. O vetor auxiliar acompanha o tamanho da entrada.
 
 ## Comparador de ordenação
 

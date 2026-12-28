@@ -10,23 +10,30 @@ using Vetor = std::vector<int>;
 using Passo = std::function<void(const Vetor&)>;
 
 // Cada chamada trabalha no intervalo semiaberto [inicio, fim).
-inline void ordenar(Vetor& v, Vetor& aux, std::size_t inicio, std::size_t fim, const Passo& passo) {
-    if (fim - inicio < 2) return;
+inline unsigned long long ordenar(Vetor& v, Vetor& aux, std::size_t inicio, std::size_t fim, const Passo& passo) {
+    if (fim - inicio < 2) return 0;
     const auto meio = inicio + (fim - inicio) / 2;
-    ordenar(v, aux, inicio, meio, passo);
-    ordenar(v, aux, meio, fim, passo);
+    auto inversoes = ordenar(v, aux, inicio, meio, passo);
+    inversoes += ordenar(v, aux, meio, fim, passo);
     auto i = inicio, j = meio;
     for (auto k = inicio; k < fim; ++k) {
         const bool esquerda = j == fim || (i < meio && v[i] <= v[j]);
+        // Ao retirar um elemento da direita, todos os restantes à esquerda são maiores.
+        if (!esquerda) inversoes += meio - i;
         aux[k] = esquerda ? v[i++] : v[j++];
     }
     std::copy(aux.begin() + inicio, aux.begin() + fim, v.begin() + inicio);
     if (passo) passo(v);
+    return inversoes;
+}
+
+inline unsigned long long ordenar_contando(Vetor& v, const Passo& passo = {}) {
+    Vetor aux(v.size());
+    return ordenar(v, aux, 0, v.size(), passo);
 }
 
 inline void merge_sort(Vetor& v, const Passo& passo = {}) {
-    Vetor aux(v.size());
-    ordenar(v, aux, 0, v.size(), passo);
+    ordenar_contando(v, passo);
 }
 
 inline void validar(int n) {
